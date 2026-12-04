@@ -3,15 +3,18 @@
     "id": "sentdefender",
     "handle": "@sentdefender",
     "displayName": "OSINTdefender",
-    "cis": "B-",
+    "cis": "B",
     "cisDescriptor": "Good",
     "factualityScore": 9.3,
-    "sourceTransparency": 0.51,
+    "gradeStatus": "FULL",
+    "verifiableClaims": 75,
+    "unverifiableShare": 0,
+    "sourceTransparency": 0.66,
     "positionTags": [],
     "totalPosts": 25,
     "pendingPosts": 0,
-    "lastUpdated": "19 Nov 2026",
-    "summary": "During the review period, the factual accuracy of the account's reporting was high. Source attribution was inconsistent: primary and official sources were frequently linked, but a substantial proportion of claims were published without attribution.",
+    "lastUpdated": "4 Dec 2026",
+    "summary": "During the review period, the factual accuracy of the account's reporting was high. Source attribution was high, though inconsistent: primary and official sources were frequently linked or named, but a significant proportion of claims were published without attribution.",
     "scoreBreakdown": [
       {
         "label": "Factual accuracy",
@@ -20,8 +23,8 @@
       },
       {
         "label": "Source attribution",
-        "rating": "Moderate",
-        "text": "Primary documents, official notices and on-the-record statements were regularly cited, but attribution was inconsistent and a significant share of claims carried none."
+        "rating": "High",
+        "text": "Primary documents, official notices and on-the-record statements were regularly cited, but attribution was inconsistent and a significant share of claims carried none. An isolated instance of a claim attributed to a source that did not support it was identified."
       },
       {
         "label": "Media handling",
@@ -43,14 +46,14 @@
     "manualFlags": [],
     "frequentSources": [
       {
+        "name": "Wall Street Journal",
+        "count": 2,
+        "type": "Major news outlet"
+      },
+      {
         "name": "Marco Rubio",
         "count": 2,
         "type": "State official"
-      },
-      {
-        "name": "C-SPAN2",
-        "count": 2,
-        "type": "Broadcaster"
       },
       {
         "name": "CNN",
@@ -69,14 +72,394 @@
       }
     ],
     "relatedAccounts": [
-      "@ByChrisGordon",
-      "@coweddle",
-      "@CENTCOM",
-      "@HighTechAztec",
-      "@MaritimeBul",
-      "@live_ais_com",
-      "@UK_MTO",
-      "@ZelenskyyUa"
+      {
+        "handle": "@uk_mto",
+        "count": 3
+      },
+      {
+        "handle": "@usarmycentral",
+        "count": 1
+      },
+      {
+        "handle": "@barakravid",
+        "count": 1
+      },
+      {
+        "handle": "@mike_eckel",
+        "count": 1
+      },
+      {
+        "handle": "@chinaselect",
+        "count": 1
+      },
+      {
+        "handle": "@kaitsevagi",
+        "count": 1
+      },
+      {
+        "handle": "@alexhortontx",
+        "count": 1
+      },
+      {
+        "handle": "@andrewdesiderio",
+        "count": 1
+      },
+      {
+        "handle": "@kajakallas",
+        "count": 1
+      },
+      {
+        "handle": "@olivia_beavers",
+        "count": 1
+      },
+      {
+        "handle": "@ralexdc",
+        "count": 1
+      },
+      {
+        "handle": "@southcom",
+        "count": 1
+      },
+      {
+        "handle": "@hrl_yalesph",
+        "count": 1
+      },
+      {
+        "handle": "@rcb_rp",
+        "count": 1
+      },
+      {
+        "handle": "@dowopersz",
+        "count": 1
+      },
+      {
+        "handle": "@saudidcd",
+        "count": 1
+      },
+      {
+        "handle": "@elonmusk",
+        "count": 1
+      },
+      {
+        "handle": "@casusbellii",
+        "count": 1
+      },
+      {
+        "handle": "@treyyingst",
+        "count": 1
+      },
+      {
+        "handle": "@windwardai",
+        "count": 1
+      },
+      {
+        "handle": "@bychrisgordon",
+        "count": 1
+      },
+      {
+        "handle": "@coweddle",
+        "count": 1
+      },
+      {
+        "handle": "@centcom",
+        "count": 1
+      },
+      {
+        "handle": "@hightechaztec",
+        "count": 1
+      },
+      {
+        "handle": "@maritimebul",
+        "count": 1
+      },
+      {
+        "handle": "@live_ais_com",
+        "count": 1
+      },
+      {
+        "handle": "@zelenskyyua",
+        "count": 1
+      }
+    ],
+    "sourceBasis": {
+      "basis": "SNAPSHOT",
+      "postCount": 100,
+      "reviewedOutsideWindow": 25,
+      "from": "2026-11-28T23:00:32Z",
+      "to": "2026-12-04T14:52:57Z",
+      "fetchedAt": "2026-12-04"
+    },
+    "languages": [
+      {
+        "language": "English",
+        "posts": 100
+      }
+    ]
+  },
+  {
+    "id": "clement_molin",
+    "handle": "@clement_molin",
+    "displayName": "Clément Molin",
+    "cis": "B",
+    "cisDescriptor": "Good",
+    "factualityScore": 9.1,
+    "gradeStatus": "FULL",
+    "verifiableClaims": 116,
+    "unverifiableShare": 0.12,
+    "sourceTransparency": 0.68,
+    "positionTags": [],
+    "totalPosts": 26,
+    "pendingPosts": 0,
+    "lastUpdated": "4 Dec 2026",
+    "summary": "During the review period, the factual accuracy of the account's reporting was high, with no inaccurate claims identified. Source attribution was high but uneven: investigative reporting and open-source mapping work were regularly linked, while around half of posts contained claims without attribution.",
+    "scoreBreakdown": [
+      {
+        "label": "Factual accuracy",
+        "rating": "High",
+        "text": "No inaccurate claims were identified. A minority of claims were overstated, or presented with more certainty than the available evidence supported, chiefly assessments of territorial control; in one instance the account publicly qualified an earlier statement. A minority of claims could not be independently verified and were excluded from the assessment."
+      },
+      {
+        "label": "Source attribution",
+        "rating": "High",
+        "text": "Investigative journalism, open-source geolocation and mapping projects were cited regularly, usually with links. Around half of posts nevertheless contained claims without attribution, and figures drawn from the account's own datasets were published without a stated method. Material from an organisation run by the account holder was treated as sourcing only where it set out its own sources or process."
+      },
+      {
+        "label": "Media handling",
+        "rating": "Sound",
+        "text": "Credit was typically preserved through watermarks or explicit attribution; isolated items were shared without credit. Around half of the imagery could not be independently geolocated."
+      },
+      {
+        "label": "Conduct",
+        "rating": "Minor concerns identified",
+        "text": "An isolated instance of questioning the impartiality of critics was identified."
+      },
+      {
+        "label": "AI use",
+        "rating": "None identified",
+        "text": ""
+      }
+    ],
+    "autoFlags": [],
+    "manualFlags": [],
+    "frequentSources": [
+      {
+        "name": "M0nstas",
+        "count": 4,
+        "type": "OSINT account"
+      },
+      {
+        "name": "imi (@moklasen)",
+        "count": 3,
+        "type": "OSINT geolocation account"
+      },
+      {
+        "name": "Mediazona",
+        "count": 3,
+        "type": "Independent news outlet"
+      },
+      {
+        "name": "DeepState",
+        "count": 2,
+        "type": "OSINT mapping project"
+      },
+      {
+        "name": "Crimean Wind (Telegram)",
+        "count": 2,
+        "type": "Telegram monitoring channel"
+      }
+    ],
+    "relatedAccounts": [
+      {
+        "handle": "@m0nstas",
+        "count": 5
+      },
+      {
+        "handle": "@moklasen",
+        "count": 4
+      },
+      {
+        "handle": "@mediazzzona",
+        "count": 2
+      },
+      {
+        "handle": "@cpartisans",
+        "count": 2
+      },
+      {
+        "handle": "@playfra0",
+        "count": 2
+      },
+      {
+        "handle": "@jakluge",
+        "count": 2
+      },
+      {
+        "handle": "@egea_blog",
+        "count": 2
+      },
+      {
+        "handle": "@deepstate_ua",
+        "count": 1
+      },
+      {
+        "handle": "@casusbellii",
+        "count": 1
+      },
+      {
+        "handle": "@ralee85",
+        "count": 1
+      },
+      {
+        "handle": "@i_katchanovski",
+        "count": 1
+      },
+      {
+        "handle": "@istories_media",
+        "count": 1
+      },
+      {
+        "handle": "@mediazona_en",
+        "count": 1
+      },
+      {
+        "handle": "@kriegsforscherd",
+        "count": 1
+      },
+      {
+        "handle": "@zelenskyyua",
+        "count": 1
+      },
+      {
+        "handle": "@notwoofers",
+        "count": 1
+      },
+      {
+        "handle": "@meowqai",
+        "count": 1
+      },
+      {
+        "handle": "@atummundi",
+        "count": 1
+      },
+      {
+        "handle": "@uacontrolmap",
+        "count": 1
+      },
+      {
+        "handle": "@mbohnert",
+        "count": 1
+      },
+      {
+        "handle": "@julianroepcke",
+        "count": 1
+      },
+      {
+        "handle": "@lossesua",
+        "count": 1
+      },
+      {
+        "handle": "@turbociste",
+        "count": 1
+      }
+    ],
+    "sourceBasis": {
+      "basis": "SNAPSHOT",
+      "postCount": 100,
+      "reviewedOutsideWindow": 0,
+      "from": "2026-11-07T19:01:17Z",
+      "to": "2026-12-04T12:36:09Z",
+      "fetchedAt": "2026-12-04"
+    },
+    "languages": [
+      {
+        "language": "English",
+        "posts": 58
+      },
+      {
+        "language": "French",
+        "posts": 42
+      }
+    ]
+  },
+  {
+    "id": "hey_itsmyturn",
+    "handle": "@hey_itsmyturn",
+    "displayName": "Shin",
+    "cis": "D",
+    "cisDescriptor": "Poor",
+    "factualityScore": 9.5,
+    "gradeStatus": "PROVISIONAL",
+    "verifiableClaims": 8,
+    "unverifiableShare": 0.73,
+    "sourceTransparency": 0.02,
+    "positionTags": [
+      "Critical of Iran-aligned armed groups"
+    ],
+    "totalPosts": 26,
+    "pendingPosts": 0,
+    "lastUpdated": "4 Dec 2026",
+    "summary": "During the review period, no inaccurate claims were identified, although most claims could not be independently verified and the factual accuracy rating is therefore provisional. Almost all claims were published without an identifiable source, the majority through an alert service operated by the account holder.",
+    "scoreBreakdown": [
+      {
+        "label": "Factual accuracy",
+        "rating": "High (provisional)",
+        "text": "Claims that could be checked were found to be accurate. The rating rests on a limited set of verifiable claims: most reports, chiefly real-time accounts of military activity attributed to unnamed ground sources, could not be independently verified and were excluded from the assessment rather than counted against the account."
+      },
+      {
+        "label": "Source attribution",
+        "rating": "Opaque",
+        "text": "Almost all claims carried no identifiable source and were asserted without supporting evidence. The majority were published via a subscription alert service operated by the account holder, whose source details are not publicly available; links to it were not treated as sourcing. The service is noted here for transparency and is not in itself a finding against the account."
+      },
+      {
+        "label": "Media handling",
+        "rating": "Sound",
+        "text": "Imagery was limited and appeared to be first-party material supplied to the account; it could not be independently geolocated."
+      },
+      {
+        "label": "Conduct",
+        "rating": "Minor concerns identified",
+        "text": "Isolated instances of profane language directed at supporters of named groups were identified."
+      },
+      {
+        "label": "AI use",
+        "rating": "None identified",
+        "text": ""
+      }
+    ],
+    "autoFlags": [],
+    "manualFlags": [],
+    "frequentSources": [
+      {
+        "name": "FromIran",
+        "count": 16,
+        "type": "Account's own service",
+        "ownService": true
+      },
+      {
+        "name": "Kataib Hezbollah (via AFP)",
+        "count": 1,
+        "type": "Armed group statement to news agency"
+      }
+    ],
+    "relatedAccounts": [
+      {
+        "handle": "@centcom",
+        "count": 1
+      }
+    ],
+    "sourceBasis": {
+      "basis": "SNAPSHOT",
+      "postCount": 100,
+      "reviewedOutsideWindow": 26,
+      "from": "2026-12-02T13:40:47Z",
+      "to": "2026-12-04T15:55:11Z",
+      "fetchedAt": "2026-12-04"
+    },
+    "languages": [
+      {
+        "language": "English",
+        "posts": 100
+      }
     ]
   }
 ]
