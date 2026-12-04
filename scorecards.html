@@ -49,6 +49,9 @@
       <button class="filter-btn" data-grade="F">F</button>
     </div>
 
+    <!-- Language filters: buttons built from the languages present in the data -->
+    <div class="filter-row filter-row-secondary" id="lang-filters" style="display: none;" aria-label="Filter by language"></div>
+
     <div style="margin-bottom: 1rem; font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--text-muted);">
       <span id="result-count">Loading…</span>
     </div>
@@ -80,14 +83,47 @@
 <script>
 let allAccounts = [];
 let activeGrade = 'all';
+let activeLang = 'all';   // lower-cased language name, or 'all'
 let searchTerm = '';
 
 fetch('data/accounts.json')
   .then(r => r.json())
   .then(accounts => {
     allAccounts = accounts;
+    buildLanguageFilters();
     render();
   });
+
+// One button per language found in the data, ordered by number of accounts, then name.
+// The row stays hidden when no account has languages.
+function buildLanguageFilters() {
+  const counts = new Map();   // key -> { name, n }
+  allAccounts.forEach(a => {
+    const seen = new Set();
+    languageShares(a).forEach(l => {
+      const key = l.language.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      const entry = counts.get(key) || { name: l.language, n: 0 };
+      entry.n++;
+      counts.set(key, entry);
+    });
+  });
+  const row = document.getElementById('lang-filters');
+  if (counts.size === 0) return;
+  const langs = [...counts.entries()].sort((x, y) => y[1].n - x[1].n || x[1].name.localeCompare(y[1].name));
+  row.innerHTML = `<button class="filter-btn active" data-lang="all">All languages</button>` +
+    langs.map(([key, v]) => `<button class="filter-btn" data-lang="${key}">${v.name}</button>`).join('');
+  row.style.display = '';
+  row.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      row.querySelectorAll('[data-lang]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeLang = btn.dataset.lang;
+      render();
+    });
+  });
+}
 
 function render() {
   const container = document.getElementById('cards-container');
@@ -98,13 +134,15 @@ function render() {
     // gradeLetter() is null for NOT_GRADED accounts, so they appear only under "All grades";
     // provisional grades appear under their letter.
     const gradeMatch = activeGrade === 'all' || gradeLetter(a) === activeGrade;
+    // Accounts without languages match only "All languages"
+    const langMatch = activeLang === 'all' || languageShares(a).some(l => l.language.toLowerCase() === activeLang);
     const q = searchTerm.toLowerCase();
     const textMatch = !q ||
       (a.handle || '').toLowerCase().includes(q) ||
       (a.displayName || '').toLowerCase().includes(q) ||
       (a.summary || '').toLowerCase().includes(q) ||
       (a.positionTags || []).some(t => t.toLowerCase().includes(q));
-    return gradeMatch && textMatch;
+    return gradeMatch && langMatch && textMatch;
   });
 
   container.innerHTML = filtered.map(a => buildCard(a)).join('');

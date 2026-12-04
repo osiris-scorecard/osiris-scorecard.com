@@ -15,6 +15,10 @@ Thumbs.db
 *.tmp
 *.log
 
+# Local backups (keep on disk, never commit)
+data/accounts.backup-*.json
+scorecards/*.backup-*.html
+
 # Export files (keep these local)
 osiris_*.json
 tools/exports/*.json

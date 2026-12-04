@@ -1,3 +1,10 @@
+// ============================================================================
+// LEGACY: DON'T USE. Kept for reference only.
+// This produces an OLD accounts.json format (factuality 0–100, contentFlags/
+// hardFlags) that the current site doesn't read. The review workflow now writes
+// data/accounts.json directly. See tools/README.md.
+// ============================================================================
+//
 // OSIRIS Export Converter
 // Converts Chrome extension exports to accounts.json format
 

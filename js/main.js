@@ -70,6 +70,73 @@ function gradeClass(a) {
   return 'grade-f';
 }
 
+// ── Optional-field helpers (all fields below may be missing on older entries) ──
+
+// "4 Dec 2026" from an ISO timestamp, in UTC. Returns '' for a missing or invalid date.
+const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function utcDateParts(iso) {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return null;
+  return { day: d.getUTCDate(), month: MONTHS_SHORT[d.getUTCMonth()], year: d.getUTCFullYear() };
+}
+function formatUtcDate(iso) {
+  const p = utcDateParts(iso);
+  return p ? `${p.day} ${p.month} ${p.year}` : '';
+}
+// "28 Nov – 4 Dec 2026" (year shown once when both dates share it)
+function formatUtcRange(fromIso, toIso) {
+  const f = utcDateParts(fromIso), t = utcDateParts(toIso);
+  if (f && t) return f.year === t.year
+    ? `${f.day} ${f.month} – ${t.day} ${t.month} ${t.year}`
+    : `${f.day} ${f.month} ${f.year} – ${t.day} ${t.month} ${t.year}`;
+  return f ? formatUtcDate(fromIso) : t ? formatUtcDate(toIso) : '';
+}
+
+// One-line note describing what the source profile is drawn from, or '' when unknown
+function sourceBasisNote(sb) {
+  if (!sb || typeof sb !== 'object') return '';
+  const n = Number.isInteger(sb.postCount) && sb.postCount > 0 ? sb.postCount : null;
+  const basis = typeof sb.basis === 'string' ? sb.basis.toUpperCase() : '';
+  if (basis === 'BLOCK') {
+    return n ? `Based on the ${n} reviewed post${n === 1 ? '' : 's'}.` : '';
+  }
+  if (basis === 'SNAPSHOT') {
+    const range = formatUtcRange(sb.from, sb.to);
+    const extra = Number.isInteger(sb.reviewedOutsideWindow) && sb.reviewedOutsideWindow > 0
+      ? ` and ${sb.reviewedOutsideWindow} manually reviewed post${sb.reviewedOutsideWindow === 1 ? '' : 's'}` : '';
+    return `Based on the account's ${n ? `${n} ` : ''}most recent post${n === 1 ? '' : 's'}${range ? ` (${range})` : ''}${extra}.`;
+  }
+  return '';
+}
+
+// Linked accounts: accepts plain "@handle" strings and {handle, count} objects
+function normaliseRelatedAccounts(list) {
+  return (Array.isArray(list) ? list : []).map(item => {
+    if (typeof item === 'string') return { handle: item.trim(), count: null };
+    if (item && typeof item.handle === 'string') {
+      return { handle: item.handle.trim(), count: isScore(item.count) ? item.count : null };
+    }
+    return null;
+  }).filter(r => r && r.handle);
+}
+
+// Case-insensitive handle key: "@UK_MTO" and "uk_mto" match
+function handleKey(h) {
+  return String(h || '').trim().replace(/^@/, '').toLowerCase();
+}
+
+// Languages as [{language, pct}] ordered by share (pct is null when post counts are missing)
+function languageShares(a) {
+  const langs = (a && Array.isArray(a.languages) ? a.languages : [])
+    .filter(l => l && typeof l.language === 'string' && l.language.trim())
+    .map(l => ({ language: l.language.trim(), posts: isScore(l.posts) && l.posts > 0 ? l.posts : 0 }));
+  const total = langs.reduce((sum, l) => sum + l.posts, 0);
+  return langs
+    .map(l => ({ language: l.language, pct: total > 0 ? Math.round((l.posts / total) * 100) : null }))
+    .sort((x, y) => (y.pct || 0) - (x.pct || 0));
+}
+
 // Factuality bar colour (0–10 scale)
 function factBarColor(score) {
   if (score >= 8) return 'var(--primary-light)';
@@ -123,20 +190,29 @@ function buildCard(a) {
   const status = gradeStatusOf(a);
   const gc = gradeClass(a);
   const tags = (a.positionTags || []).map(t => `<span class="tag">${t}</span>`).join('');
-  const handleClean = a.handle.replace('@', '');
+  const handle = a.handle || '';
+  const handleClean = handle.replace('@', '');
   const avatarUrl = `https://unavatar.io/twitter/${handleClean}`;
-  const displayName = a.displayName || a.handle;
+  const displayName = a.displayName || handle;
   const autoFlagCount = (a.autoFlags || []).length;
+  const total = isScore(a.totalPosts) ? a.totalPosts : null;
+  const pending = isScore(a.pendingPosts) ? a.pendingPosts : 0;
 
   // Grade badge and factuality row for each grade status
   let badgeHTML, factLabelHTML, factBarHTML;
   if (status === 'FULL') {
-    const color = factBarColor(a.factualityScore);
-    badgeHTML = `<div class="grade-badge ${gc}">${a.cis}</div>`;
-    factLabelHTML = `<span>${a.factualityScore} / 10</span>`;
-    factBarHTML = `<div class="fact-bar">
+    // Missing cis or factualityScore renders as "–" rather than "undefined"/"null"
+    badgeHTML = `<div class="grade-badge ${gc}">${gradeLetter(a) !== null ? a.cis : '–'}</div>`;
+    if (isScore(a.factualityScore)) {
+      const color = factBarColor(a.factualityScore);
+      factLabelHTML = `<span>${a.factualityScore} / 10</span>`;
+      factBarHTML = `<div class="fact-bar">
         <div class="fact-bar-fill" style="width:${factBarWidth(a.factualityScore)}%; background:${color};"></div>
       </div>`;
+    } else {
+      factLabelHTML = `<span>–</span>`;
+      factBarHTML = `<div class="fact-bar"></div>`;
+    }
   } else {
     const provisional = status === 'PROVISIONAL';
     const hasGrade = provisional && gradeLetter(a) !== null;
@@ -162,10 +238,10 @@ function buildCard(a) {
     <div>
       <div class="card-top">
         <div style="display: flex; align-items: center; gap: 0.75rem; flex: 1;">
-          <img src="${avatarUrl}" alt="${a.handle}" class="card-avatar" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
+          <img src="${avatarUrl}" alt="${handle}" class="card-avatar" style="width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0;">
           <div style="min-width: 0;">
             <div class="card-name">${displayName}</div>
-            <div class="card-handle">${a.handle}</div>
+            <div class="card-handle">${handle}</div>
           </div>
         </div>
         ${badgeHTML}
@@ -187,8 +263,8 @@ function buildCard(a) {
       ${tags ? `<div class="card-tags">${tags}</div>` : ''}
     </div>
     <div class="card-footer" style="margin-top: auto;">
-      <div class="card-posts">Based on ${a.totalPosts - a.pendingPosts} of ${a.totalPosts} posts${a.pendingPosts > 0 ? ` · ${a.pendingPosts} pending` : ''}</div>
-      <div class="card-updated">Updated ${a.lastUpdated}</div>
+      <div class="card-posts">${total !== null ? `Based on ${total - pending} of ${total} posts${pending > 0 ? ` · ${pending} pending` : ''}` : ''}</div>
+      <div class="card-updated">${a.lastUpdated ? `Updated ${a.lastUpdated}` : ''}</div>
     </div>
   </a>`;
 }

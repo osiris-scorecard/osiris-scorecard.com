@@ -32,7 +32,7 @@
       <p class="section-eyebrow" style="padding-top: 2rem;">Methodology</p>
       <h1 style="font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 300; margin-bottom: 1.5rem;">OSIRIS Methodology & Scoring Framework</h1>
 
-      <p style="font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem;">Version 1.0</p>
+      <p style="font-family: 'Inter', sans-serif; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 2rem;">Version 1.1</p>
 
       <p>This document describes the methodology used to evaluate and score social media accounts operating in the open-source intelligence (OSINT) and conflict reporting space. The primary platform assessed is X (formerly Twitter), though the framework is designed to be platform-agnostic.</p>
 
@@ -161,6 +161,10 @@
       <h3 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--text-primary);">Position and Stance Tags (PST)</h3>
 
       <p>Plain-language descriptors identifying the editorial stance or geopolitical position demonstrated by the account's content. These carry no score value and do not affect either the Factuality Score or the CIS. They are disclosures of patterns identified during the review process, not verdicts. Tags are applied only where a consistent pattern is evident across the reviewed sample. An absence of tags does not mean the account holds no biases, only that none were firmly identified in the analysed sample.</p>
+
+      <h3 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--text-primary);">Languages</h3>
+
+      <p>The languages in which an account posts are recorded from its 100 most recent posts. For posts that have been automatically translated, the original language is recorded. Languages are informational: they carry no score value and are kept separate from Position and Stance Tags.</p>
 
       <div class="divider"></div>
 
@@ -315,6 +319,19 @@
         </tbody>
       </table>
 
+      <h3 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--text-primary);">Claim Types: Breaking and Public Record</h3>
+
+      <p>Each factual claim is recorded as one of two types, according to its status at the time it was posted:</p>
+
+      <ul>
+        <li><strong style="color: var(--text-primary);">Breaking</strong> — The claim had not yet been reported by a major outlet or appeared in an official record when it was posted.</li>
+        <li><strong style="color: var(--text-primary);">Already on the public record</strong> — The claim had already been reported, and could be found by a simple search.</li>
+      </ul>
+
+      <p>An unsourced claim that is already on the public record carries no sourcing penalty. Breaking claims are expected to be sourced, so that readers can check them before wider reporting is available.</p>
+
+      <p>The assessment of epistemic framing, meaning whether a post presents its claims with a degree of confidence that the available evidence supports, is based on a post's breaking claims.</p>
+
       <h3 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--text-primary);">Source Transparency Assessment</h3>
 
       <p>In addition to rating individual posts for source quality, the overall pattern of source disclosure across the reviewed sample is assessed to determine the account's Source Transparency Tier (Full, High, Moderate, Low, or Opaque).</p>
@@ -327,7 +344,19 @@
         <li><strong style="color: var(--text-primary);">Acknowledgment of limitations</strong> — Does the account indicate when sourcing is uncertain, anonymous, or unavailable, or does it present all claims with equal confidence regardless of evidential basis?</li>
       </ul>
 
+      <p><strong style="color: var(--text-primary);">Self-citation and the account's own services.</strong> An account citing itself, whether its own figures, datasets or charts, does not count as sourcing unless the account states its method and inputs or links to the underlying data. A link to a service or organisation run by the account counts as sourcing only if that page itself names or links its sources, or states its process. In the source profile, the account's own services are shown but marked as the account's own, because they are not independent sourcing.</p>
+
       <p>The Source Transparency Tier is calculated across the entire reviewed sample and displayed as a separate output alongside the Factuality Score and CIS grade. It does not directly affect the numerical or letter grade scores but contributes to the broader integrity assessment by reflecting how openly the account operates.</p>
+
+      <h3 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--text-primary);">Source Profile Basis</h3>
+
+      <p>The frequently cited sources and linked accounts shown on a scorecard are drawn from the account's 100 most recent posts at the time of review, together with all manually reviewed posts.</p>
+
+      <ul>
+        <li>For posts that were not manually reviewed, the profile is built from links, tagged accounts, and quoted or reposted accounts. Sources named only in the text of a post, or credited only by a watermark, are captured in manual review only.</li>
+        <li>The account's own maps, charts and self-citations are not listed.</li>
+        <li>Only the reviewed sample is scored. The source profile is informational and does not affect any score.</li>
+      </ul>
 
       <div class="divider"></div>
 
@@ -464,9 +493,15 @@
 
       <h2>8. Methodology Versioning</h2>
 
-      <p>This document is Version 1.0. The methodology will be reviewed periodically. Where changes are made that affect how scores are calculated, a new version number will be issued and the change documented. Previously reviewed accounts will be recalculated against the updated methodology, where possible, without requiring full re-review.</p>
+      <p>This document is Version 1.1. The methodology will be reviewed periodically. Where changes are made that affect how scores are calculated, a new version number will be issued and the change documented. Previously reviewed accounts will be recalculated against the updated methodology, where possible, without requiring full re-review.</p>
 
       <p>The intent is that this methodology improves over time as the project matures and as the information environment it assesses continues to evolve. Transparency about those changes is a commitment of this project.</p>
+
+      <h3 style="font-size: 1.1rem; margin-top: 2rem; margin-bottom: 0.75rem; color: var(--text-primary);">Change Log</h3>
+
+      <ul>
+        <li><strong style="color: var(--text-primary);">Version 1.1, 4 December 2026</strong> — Added: claim types (breaking, or already on the public record), with no sourcing penalty for unsourced claims already on the public record and epistemic framing assessed on breaking claims; rules on self-citation and on services run by the account; the basis on which the source profile is compiled; and the recording of the languages in which an account posts.</li>
+      </ul>
 
     </div>
   </div>

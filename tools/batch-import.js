@@ -1,3 +1,10 @@
+// ============================================================================
+// LEGACY: DON'T USE. Kept for reference only.
+// This writes an OLD data format (factuality 0–100, contentFlags/hardFlags) that
+// the current site doesn't read, and it overwrites entries in data/accounts.json
+// written by the review workflow. See tools/README.md.
+// ============================================================================
+//
 // OSIRIS Batch Import
 // Drop all your export JSON files in tools/exports/ and run this
 
